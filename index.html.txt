@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OneVote - Your Voice. Your Policy. Your America.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#e0e0e0;overflow-x:hidden}
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,14,26,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{font-size:24px;font-weight:800;letter-spacing:-0.5px}
+.nav-logo span:first-child{color:#3b82f6}
+.nav-logo span:last-child{color:#ef4444}
+.nav-links{display:flex;gap:8px}
+.nav-links a{color:#94a3b8;text-decoration:none;font-size:14px;font-weight:500;padding:8px 16px;border-radius:8px;transition:all 0.3s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-auth{display:flex;gap:12px}
+.btn-ghost{background:none;border:1px solid rgba(255,255,255,0.15);color:#e0e0e0;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.3s}
+.btn-ghost:hover{border-color:#3b82f6;color:#3b82f6}
+.btn-primary{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border:none;color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(59,130,246,0.4)}
+.section{display:none;padding-top:70px;min-height:100vh}
+.section.active{display:block}
+.hero{position:relative;padding:100px 40px 80px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(59,130,246,0.12) 0%,rgba(139,92,246,0.08) 40%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);color:#60a5fa;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:24px;letter-spacing:0.5px}
+.hero h1{font-size:64px;font-weight:900;line-height:1.1;margin-bottom:24px;letter-spacing:-2px}
+.hero h1 .blue{color:#3b82f6}
+.hero h1 .red{color:#ef4444}
+.hero h1 .white{color:#fff}
+.hero p{font-size:20px;color:#94a3b8;max-width:600px;margin:0 auto 40px;line-height:1.6}
+.hero-cta{display:flex;gap:16px;justify-content:center;margin-bottom:60px}
+.btn-large{padding:14px 36px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:all 0.3s;border:none}
+.btn-large.primary{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff}
+.btn-large.primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.4)}
+.btn-large.secondary{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#e0e0e0}
+.btn-large.secondary:hover{background:rgba(255,255,255,0.1)}
+.trust-banner{background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.1));border:1px solid rgba(59,130,246,0.2);border-radius:16px;padding:30px 40px;max-width:800px;margin:0 auto 60px}
+.trust-banner h3{color:#60a5fa;font-size:18px;margin-bottom:10px}
+.trust-banner p{color:#94a3b8;font-size:15px;line-height:1.7}
+.trust-banner .icon{font-size:28px;margin-bottom:10px}
+.how-it-works{padding:60px 40px 80px;max-width:1100px;margin:0 auto}
+.how-it-works h2{text-align:center;font-size:36px;font-weight:800;margin-bottom:50px;color:#fff}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:30px 24px;text-align:center;transition:all 0.3s}
+.step-card:hover{border-color:rgba(59,130,246,0.3);transform:translateY(-4px)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:20px;font-weight:700;margin-bottom:16px}
+.step-card h3{color:#fff;font-size:16px;margin-bottom:8px}
+.step-card p{color:#94a3b8;font-size:13px;line-height:1.6}
+.stats-bar{display:flex;justify-content:center;gap:60px;padding:40px;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:40px}
+.stat-item{text-align:center}
+.stat-num{font-size:36px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:#64748b;font-size:13px;margin-top:4px}
+.page-header{padding:40px 40px 30px;max-width:1100px;margin:0 auto}
+.page-header h1{font-size:36px;font-weight:800;color:#fff;margin-bottom:8px}
+.page-header p{color:#94a3b8;font-size:16px}
+.nomination-content{max-width:1100px;margin:0 auto;padding:0 40px 60px}
+.submit-policy-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:30px;margin-bottom:30px}
+.submit-policy-box h3{color:#fff;font-size:18px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;color:#94a3b8;font-size:13px;margin-bottom:6px;font-weight:500}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 16px;color:#e0e0e0;font-size:14px;font-family:'Inter',sans-serif;transition:border-color 0.3s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:#3b82f6}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-group select option{background:#1a1e2e}
+.policy-list{display:flex;flex-direction:column;gap:12px}
+.policy-nom-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px;display:flex;align-items:center;gap:20px;transition:all 0.3s}
+.policy-nom-card:hover{border-color:rgba(59,130,246,0.3)}
+.like-btn{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:50px}
+.like-btn .heart{font-size:24px;transition:all 0.3s}
+.like-btn .count{font-size:14px;font-weight:700;color:#fff}
+.policy-nom-info{flex:1}
+.policy-nom-info h4{color:#fff;font-size:16px;margin-bottom:4px}
+.policy-nom-info p{color:#94a3b8;font-size:13px;line-height:1.5}
+.policy-nom-info .category-tag{display:inline-block;background:rgba(59,130,246,0.15);color:#60a5fa;padding:2px 10px;border-radius:6px;font-size:11px;font-weight:600;margin-top:6px}
+.policy-nom-info .rank-badge{display:inline-block;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:2px 10px;border-radius:6px;font-size:11px;font-weight:700;margin-right:8px}
+.ballot-content{max-width:1100px;margin:0 auto;padding:0 40px 60px}
+.cycle-info{background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.08));border:1px solid rgba(59,130,246,0.2);border-radius:14px;padding:20px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+.cycle-info .cycle-name{color:#fff;font-size:18px;font-weight:700}
+.cycle-info .cycle-timer{color:#60a5fa;font-size:14px;font-weight:500}
+.ballot-grid{display:flex;flex-direction:column;gap:16px}
+.ballot-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;transition:all 0.3s}
+.ballot-card:hover{border-color:rgba(59,130,246,0.2)}
+.ballot-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.ballot-card h3{color:#fff;font-size:18px;font-weight:700;flex:1}
+.ballot-card .policy-num{color:#64748b;font-size:13px;font-weight:600}
+.ballot-card p{color:#94a3b8;font-size:14px;line-height:1.6;margin-bottom:16px}
+.vote-buttons{display:flex;gap:10px}
+.vote-btn{padding:10px 28px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid transparent;transition:all 0.3s}
+.vote-btn.yes{background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.3);color:#4ade80}
+.vote-btn.yes:hover,.vote-btn.yes.selected{background:rgba(34,197,94,0.3);border-color:#22c55e}
+.vote-btn.no{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.3);color:#f87171}
+.vote-btn.no:hover,.vote-btn.no.selected{background:rgba(239,68,68,0.3);border-color:#ef4444}
+.vote-btn.abstain{background:rgba(148,163,184,0.1);border-color:rgba(148,163,184,0.2);color:#94a3b8}
+.vote-btn.abstain:hover,.vote-btn.abstain.selected{background:rgba(148,163,184,0.2);border-color:#94a3b8}
+.vote-result{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);display:none}
+.vote-result.show{display:block}
+.result-bar-container{margin-bottom:8px}
+.result-bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.result-bar{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+.result-bar-fill.yes-bar{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.result-bar-fill.no-bar{background:linear-gradient(90deg,#ef4444,#f87171)}
+.result-bar-fill.abstain-bar{background:linear-gradient(90deg,#64748b,#94a3b8)}
+.result-total{color:#64748b;font-size:12px;margin-top:8px}
+.vote-type-labels{display:flex;gap:16px;margin-top:8px}
+.vote-type-label{font-size:11px;padding:3px 10px;border-radius:6px;font-weight:600}
+.vote-type-label.general{background:rgba(59,130,246,0.15);color:#60a5fa}
+.vote-type-label.verified{background:rgba(148,163,184,0.1);color:#64748b}
+.winners-content{max-width:1100px;margin:0 auto;padding:0 40px 60px}
+.winner-card{background:rgba(255,255,255,0.03);border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}
+.winner-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f59e0b,#ef4444,#f59e0b)}
+.winner-card .trophy{font-size:32px;margin-bottom:10px}
+.winner-card h3{color:#fff;font-size:20px;font-weight:700;margin-bottom:6px}
+.winner-card .win-stats{display:flex;gap:24px;margin-top:12px}
+.winner-card .win-stat{text-align:center}
+.winner-card .win-stat .num{font-size:22px;font-weight:800;color:#fbbf24}
+.winner-card .win-stat .label{font-size:11px;color:#94a3b8}
+.winner-card .cycle-label{display:inline-block;background:rgba(245,158,11,0.15);color:#fbbf24;padding:3px 12px;border-radius:6px;font-size:12px;font-weight:600;margin-top:8px}
+.history-content{max-width:1100px;margin:0 auto;padding:0 40px 60px}
+.history-tabs{display:flex;gap:8px;margin-bottom:24px}
+.history-tab{padding:8px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:none;color:#94a3b8;transition:all 0.3s}
+.history-tab.active{background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.3);color:#60a5fa}
+.history-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px;margin-bottom:12px;display:flex;align-items:center;gap:20px}
+.history-rank{font-size:24px;font-weight:900;min-width:40px;text-align:center}
+.history-rank.gold{color:#fbbf24}
+.history-rank.silver{color:#94a3b8}
+.history-rank.bronze{color:#cd7f32}
+.history-rank.normal{color:#475569}
+.history-info{flex:1}
+.history-info h4{color:#fff;font-size:16px;margin-bottom:4px}
+.history-info p{color:#94a3b8;font-size:13px}
+.history-votes{text-align:right;min-width:120px}
+.history-votes .total{font-size:20px;font-weight:800;color:#fff}
+.history-votes .breakdown{font-size:11px;color:#64748b;margin-top:2px}
+.history-votes .passed{color:#4ade80;font-size:12px;font-weight:600}
+.history-votes .failed{color:#f87171;font-size:12px;font-weight:600}
+.discussion-content{max-width:1100px;margin:0 auto;padding:0 40px 60px}
+.discussion-warning{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.discussion-warning .icon{font-size:24px}
+.discussion-warning p{color:#fbbf24;font-size:14px}
+.discussion-topic{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 24px;margin-bottom:12px;cursor:pointer;transition:all 0.3s}
+.discussion-topic:hover{border-color:rgba(59,130,246,0.3)}
+.discussion-topic h4{color:#fff;font-size:16px;margin-bottom:6px}
+.discussion-topic .meta{color:#64748b;font-size:13px}
+.discussion-thread{display:none;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:24px;margin-bottom:12px}
+.discussion-thread.open{display:block}
+.comment{padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;margin-bottom:10px}
+.comment .author{color:#60a5fa;font-size:13px;font-weight:600;margin-bottom:4px}
+.comment .text{color:#cbd5e1;font-size:14px;line-height:1.6}
+.comment .time{color:#475569;font-size:11px;margin-top:4px}
+.comment-input-area{display:flex;gap:10px;margin-top:16px}
+.footer{background:rgba(0,0,0,0.3);border-top:1px solid rgba(255,255,255,0.06);padding:40px;text-align:center}
+.footer p{color:#475569;font-size:13px}
+.footer .footer-links{margin-top:12px}
+.footer .footer-links a{color:#64748b;text-decoration:none;margin:0 12px;font-size:13px}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0a0e1a}
+::-webkit-scrollbar-thumb{background:#1e293b;border-radius:4px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo"><span>One</span><span>Vote</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="showSection('home')">Home</a>
+    <a onclick="showSection('nominate')">Nominate</a>
+    <a onclick="showSection('ballot')">Vote</a>
+    <a onclick="showSection('winners')">Winner's Circle</a>
+    <a onclick="showSection('history')">History</a>
+    <a onclick="showSection('discuss')">Discussion Hub</a>
+  </div>
+  <div class="nav-auth">
+    <button class="btn-ghost" onclick="alert('Sign In modal would appear here')">Sign In</button>
+    <button class="btn-primary" onclick="alert('Sign Up flow would start here')">Join OneVote</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="section-home" class="section active">
+  <div class="hero">
+    <div class="hero-badge">&#x1F1FA;&#x1F1F8; BY THE PEOPLE, FOR THE PEOPLE</div>
+    <h1><span class="white">Your Voice.</span><br><span class="blue">Your Policy.</span><br><span class="red">Your America.</span></h1>
+    <p>OneVote is where every American can propose and vote on the policies that matter most. No party lines. No influence. Just the will of the people.</p>
+    <div class="hero-cta">
+      <button class="btn-large primary" onclick="showSection('ballot')">Cast Your Vote</button>
+      <button class="btn-large secondary" onclick="showSection('nominate')">Propose a Policy</button>
+    </div>
+    <div class="trust-banner">
+      <div class="icon">&#x1F512;</div>
+      <h3>Why You Can't See Results Until You Vote</h3>
+      <p>At OneVote, we believe your opinion should be <strong style="color:#fff">truly yours</strong>. That's why we hide all voting results until after you cast your vote. No bandwagon effect. No groupthink. No social pressure. When you vote here, you vote with your conscience — not the crowd. This is what real democracy looks like.</p>
+    </div>
+  </div>
+  <div class="how-it-works">
+    <h2>How OneVote Works</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Propose</h3><p>Any American can submit a federal policy proposal. Write it up, categorize it, and put it to the people.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Nominate</h3><p>The community likes and supports proposals. The top 10 most-supported policies rise to the active ballot.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Vote</h3><p>For 30 days, every American votes Yes, No, or Abstain on the 10 active policies. Results stay hidden until you vote.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>Results</h3><p>After 30 days, final results are revealed. Winning policies enter the Winner's Circle. A new cycle begins.</p></div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">1,247,832</div><div class="stat-label">Total Votes Cast</div></div>
+    <div class="stat-item"><div class="stat-num">342,519</div><div class="stat-label">Active Voters</div></div>
+    <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">Policies Voted On</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Cycles Completed</div></div>
+  </div>
+</div>
+
+<!-- NOMINATE -->
+<div id="section-nominate" class="section">
+  <div class="page-header">
+    <h1>&#x1F4CB; Nomination Pipeline</h1>
+    <p>Submit your policy idea or support existing proposals. The top 10 most-liked policies will appear on the next ballot.</p>
+  </div>
+  <div class="nomination-content">
+    <div class="submit-policy-box">
+      <h3>&#x270D;&#xFE0F; Submit a New Policy Proposal</h3>
+      <div class="form-group"><label>Policy Title</label><input type="text" placeholder="e.g., Congressional Term Limits: 12 Years Maximum" id="policy-title-input"></div>
+      <div class="form-group"><label>Description</label><textarea placeholder="Describe your policy in detail. What would it do? Why does it matter?" id="policy-desc-input"></textarea></div>
+      <div class="form-group"><label>Category</label><select id="policy-cat-input"><option value="">Select a category</option><option>Government Reform</option><option>Economy &amp; Jobs</option><option>Healthcare</option><option>Education</option><option>Defense &amp; Security</option><option>Criminal Justice</option><option>Environment &amp; Energy</option><option>Immigration</option><option>Technology &amp; Privacy</option><option>Infrastructure</option></select></div>
+      <button class="btn-primary" onclick="submitNomination()" style="padding:12px 32px;font-size:15px;">Submit Proposal</button>
+    </div>
+    <h3 style="color:#fff;margin-bottom:16px;font-size:18px;">&#x1F525; Trending Proposals <span style="color:#64748b;font-size:13px;font-weight:400;">(Top proposals move to the ballot)</span></h3>
+    <div class="policy-list" id="nomination-list"></div>
+  </div>
+</div>
+
+<!-- BALLOT -->
+<div id="section-ballot" class="section">
+  <div class="page-header">
+    <h1>&#x1F5F3;&#xFE0F; Active Ballot</h1>
+    <p>Cast your vote on the 10 policies America is deciding right now. Remember: results are hidden until you vote.</p>
+  </div>
+  <div class="ballot-content">
+    <div class="cycle-info">
+      <div class="cycle-name">&#x1F4C5; Cycle 4 — Active Ballot</div>
+      <div class="cycle-timer">&#x23F1;&#xFE0F; 22 days remaining</div>
+    </div>
+    <div class="ballot-grid" id="ballot-list"></div>
+  </div>
+</div>
+
+<!-- WINNERS -->
+<div id="section-winners" class="section">
+  <div class="page-header">
+    <h1>&#x1F3C6; Winner's Circle</h1>
+    <p>Policies that earned a majority "Yes" vote from the American people. This is the will of the nation.</p>
+  </div>
+  <div class="winners-content" id="winners-list"></div>
+</div>
+
+<!-- HISTORY -->
+<div id="section-history" class="section">
+  <div class="page-header">
+    <h1>&#x1F4CA; Policy History — America's Biggest Issues</h1>
+    <p>Every policy ever voted on, ranked from most votes to least. See what issues matter most to the American people.</p>
+  </div>
+  <div class="history-content">
+    <div class="history-tabs">
+      <button class="history-tab active" onclick="showHistoryView('ranked', this)">Ranked by Votes</button>
+      <button class="history-tab" onclick="showHistoryView('cycle', this)">By Cycle</button>
+    </div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- DISCUSSION -->
+<div id="section-discuss" class="section">
+  <div class="page-header">
+    <h1>&#x1F4AC; Discussion Hub</h1>
+    <p>Debate the issues respectfully. This section is completely separate from voting — your vote is private, your debate is public.</p>
+  </div>
+  <div class="discussion-content">
+    <div class="discussion-warning">
+      <div class="icon">&#x26A0;&#xFE0F;</div>
+      <p><strong>Community Guidelines:</strong> Keep it civil. Attack ideas, not people. This space is for productive debate — harassment, hate speech, and personal attacks will be removed.</p>
+    </div>
+    <div id="discussion-list"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong style="color:#64748b;">OneVote</strong> — By the People, For the People</p>
+  <p style="margin-top:6px;">Not affiliated with any political party. Bipartisan by design.</p>
+  <div class="footer-links"><a href="#">About</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+</div>
+<script>
+var nominations = [
+  {id:1,title:"Congressional Term Limits: 12 Years Maximum",desc:"Limit members of Congress to 12 years of total service — 6 terms for House, 2 terms for Senate.",category:"Government Reform",likes:48210,liked:false},
+  {id:2,title:"Balanced Budget Amendment",desc:"Require the federal government to balance its budget annually, except during declared national emergencies.",category:"Economy & Jobs",likes:41850,liked:false},
+  {id:3,title:"Ranked Choice Voting for Federal Elections",desc:"Implement ranked choice voting in all federal elections to give voters more voice and reduce polarization.",category:"Government Reform",likes:37420,liked:false},
+  {id:4,title:"Universal Background Checks for All Firearm Sales",desc:"Require comprehensive background checks for every firearm purchase, including private sales and gun shows.",category:"Criminal Justice",likes:35100,liked:false},
+  {id:5,title:"Ban Congressional Stock Trading",desc:"Prohibit sitting members of Congress and their immediate families from trading individual stocks while in office.",category:"Government Reform",likes:33900,liked:false},
+  {id:6,title:"National Paid Family Leave: 12 Weeks",desc:"Guarantee 12 weeks of paid family leave for all American workers for childbirth, adoption, or family medical emergencies.",category:"Economy & Jobs",likes:29440,liked:false},
+  {id:7,title:"Reduce Prescription Drug Prices via Medicare Negotiation",desc:"Allow Medicare to negotiate drug prices directly with pharmaceutical companies to lower costs for all Americans.",category:"Healthcare",likes:28100,liked:false},
+  {id:8,title:"National Infrastructure Modernization Act",desc:"Allocate $2 trillion over 10 years to rebuild roads, bridges, broadband, and water systems across all 50 states.",category:"Infrastructure",likes:25600,liked:false},
+  {id:9,title:"Data Privacy Protection Act",desc:"Create comprehensive federal data privacy laws giving citizens control over their personal data and how companies use it.",category:"Technology & Privacy",likes:22300,liked:false},
+  {id:10,title:"Mandatory Civics Education in Schools",desc:"Require comprehensive civics education in all K-12 public schools to strengthen democratic participation.",category:"Education",likes:19800,liked:false},
+  {id:11,title:"Campaign Finance Reform: Overturn Citizens United",desc:"Pass a constitutional amendment to overturn Citizens United and limit corporate spending in elections.",category:"Government Reform",likes:18500,liked:false},
+  {id:12,title:"Secure the Border with Technology and Personnel",desc:"Invest in modern border technology, additional personnel, and streamlined legal immigration pathways.",category:"Immigration",likes:16200,liked:false}
+];
+
+var ballotPolicies = [
+  {id:101,num:1,title:"Congressional Term Limits: 12 Years Maximum",desc:"Limit members of Congress to 12 years of total service — 6 terms for House, 2 terms for Senate. No exceptions.",category:"Government Reform",yes:187432,no:42108,abstain:12300,voted:null},
+  {id:102,num:2,title:"Ban Congressional Stock Trading",desc:"Prohibit sitting members of Congress and their immediate families from trading individual stocks while in office.",category:"Government Reform",yes:165200,no:38900,abstain:15400,voted:null},
+  {id:103,num:3,title:"Balanced Budget Amendment",desc:"Require the federal government to balance its budget annually, except during declared national emergencies.",category:"Economy & Jobs",yes:142300,no:67800,abstain:18200,voted:null},
+  {id:104,num:4,title:"Reduce Prescription Drug Prices",desc:"Allow Medicare to negotiate drug prices directly with pharmaceutical companies to lower costs for all Americans.",category:"Healthcare",yes:158700,no:31200,abstain:9800,voted:null},
+  {id:105,num:5,title:"Ranked Choice Voting for Federal Elections",desc:"Implement ranked choice voting in all federal elections to give voters more voice and reduce extreme partisanship.",category:"Government Reform",yes:98400,no:72300,abstain:24100,voted:null},
+  {id:106,num:6,title:"National Paid Family Leave: 12 Weeks",desc:"Guarantee 12 weeks of paid family leave for all American workers for childbirth, adoption, or family medical emergencies.",category:"Economy & Jobs",yes:134500,no:52100,abstain:11200,voted:null},
+  {id:107,num:7,title:"Universal Background Checks for All Firearm Sales",desc:"Require comprehensive background checks for every firearm purchase, including private sales and gun shows.",category:"Criminal Justice",yes:121800,no:68400,abstain:16300,voted:null},
+  {id:108,num:8,title:"Data Privacy Protection Act",desc:"Create comprehensive federal data privacy laws giving citizens control over their personal data and how tech companies use it.",category:"Technology & Privacy",yes:145600,no:22400,abstain:8900,voted:null},
+  {id:109,num:9,title:"National Infrastructure Modernization Act",desc:"Allocate $2 trillion over 10 years to rebuild roads, bridges, broadband, and water systems across all 50 states.",category:"Infrastructure",yes:138200,no:41600,abstain:14500,voted:null},
+  {id:110,num:10,title:"Mandatory Civics Education in Schools",desc:"Require comprehensive civics education in all K-12 public schools to strengthen democratic participation and understanding.",category:"Education",yes:112400,no:34800,abstain:21600,voted:null}
+];
+
+var winners = [
+  {title:"Ban Insider Trading for All Government Officials",cycle:"Cycle 2",yes:225100,no:42800,abstain:9600,total:277500,pct:81.1},
+  {title:"Congressional Pay Tied to Median Income",cycle:"Cycle 2",yes:210500,no:68300,abstain:11800,total:290600,pct:72.4},
+  {title:"Require Congressional Reading of Bills Before Vote",cycle:"Cycle 1",yes:198200,no:31400,abstain:14500,total:244100,pct:81.2},
+  {title:"End Qualified Immunity for Law Enforcement",cycle:"Cycle 1",yes:198400,no:87200,abstain:14100,total:299700,pct:66.2},
+  {title:"Protect Social Security: No Cuts Until 2080",cycle:"Cycle 3",yes:192400,no:78100,abstain:18300,total:288800,pct:66.6},
+  {title:"Audit the Federal Reserve Annually",cycle:"Cycle 1",yes:178300,no:92100,abstain:21400,total:291800,pct:61.1},
+  {title:"Right to Repair: All Consumer Electronics",cycle:"Cycle 3",yes:168200,no:71400,abstain:25800,total:265400,pct:63.4},
+  {title:"Legalize Cannabis at Federal Level",cycle:"Cycle 3",yes:128400,no:124100,abstain:18700,total:271200,pct:47.3},
+  {title:"Mandatory Body Cameras for All Police",cycle:"Cycle 3",yes:142300,no:98100,abstain:15400,total:255800,pct:55.6}
+];
+
+var historyAll = [
+  {title:"End Qualified Immunity for Law Enforcement",cycle:"Cycle 1",total:299700,yes:198400,no:87200,passed:true},
+  {title:"Audit the Federal Reserve Annually",cycle:"Cycle 1",total:291800,yes:178300,no:92100,passed:true},
+  {title:"Congressional Pay Tied to Median Income",cycle:"Cycle 2",total:290600,yes:210500,no:68300,passed:true},
+  {title:"Protect Social Security: No Cuts Until 2080",cycle:"Cycle 3",total:288800,yes:192400,no:78100,passed:true},
+  {title:"Abolish the Electoral College",cycle:"Cycle 1",total:282100,yes:118400,no:142300,passed:false},
+  {title:"Ban Insider Trading for All Government Officials",cycle:"Cycle 2",total:277500,yes:225100,no:42800,passed:true},
+  {title:"National Voter ID Requirement",cycle:"Cycle 1",total:274500,yes:132800,no:128900,passed:false},
+  {title:"Legalize Cannabis at Federal Level",cycle:"Cycle 3",total:271200,yes:128400,no:124100,passed:true},
+  {title:"Right to Repair: All Consumer Electronics",cycle:"Cycle 3",total:265400,yes:168200,no:71400,passed:true},
+  {title:"Flat Tax Rate of 15% for All Americans",cycle:"Cycle 2",total:261200,yes:102400,no:141800,passed:false},
+  {title:"Universal Basic Income: $1000/Month",cycle:"Cycle 2",total:258900,yes:108200,no:136100,passed:false},
+  {title:"Mandatory Body Cameras for All Police",cycle:"Cycle 3",total:255800,yes:142300,no:98100,passed:true},
+  {title:"Defund Foreign Aid Until Debt is Paid",cycle:"Cycle 1",total:248300,yes:112100,no:121800,passed:false},
+  {title:"Free Community College for All Americans",cycle:"Cycle 3",total:246700,yes:118900,no:112400,passed:false},
+  {title:"Require Congressional Reading of Bills Before Vote",cycle:"Cycle 1",total:244100,yes:198200,no:31400,passed:true},
+  {title:"National Rent Control Legislation",cycle:"Cycle 2",total:238100,yes:98400,no:126200,passed:false},
+  {title:"Sunset All Federal Regulations Every 10 Years",cycle:"Cycle 2",total:232500,yes:108100,no:112800,passed:false},
+  {title:"Cap CEO Pay at 50x Lowest Employee",cycle:"Cycle 3",total:228400,yes:96200,no:118700,passed:false}
+];
+
+function fmt(n){return n.toLocaleString();}
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('section-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active');});
+  var links=document.querySelectorAll('.nav-links a');
+  var map={home:0,nominate:1,ballot:2,winners:3,history:4,discuss:5};
+  if(map[id]!==undefined)links[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function renderNominations(){
+  var list=document.getElementById('nomination-list');
+  var sorted=nominations.slice().sort(function(a,b){return b.likes-a.likes;});
+  list.innerHTML=sorted.map(function(p,i){
+    return '<div class="policy-nom-card">'+
+      '<div class="like-btn" onclick="toggleLike('+p.id+')">'+
+        '<div class="heart '+(p.liked?'liked':'')+'">'+(p.liked?'\u2764\uFE0F':'\u1F90D')+'</div>'+
+        '<div class="count">'+fmt(p.likes)+'</div>'+
+      '</div>'+
+      '<div class="policy-nom-info">'+
+        (i<10?'<span class="rank-badge">TOP 10 \u2014 #'+(i+1)+'</span>':'')+
+        '<h4>'+p.title+'</h4>'+
+        '<p>'+p.desc+'</p>'+
+        '<span class="category-tag">'+p.category+'</span>'+
+      '</div></div>';
+  }).join('');
+}
+
+function toggleLike(id){
+  var p=nominations.find(function(n){return n.id===id;});
+  if(p){p.liked=!p.liked;p.likes+=p.liked?1:-1;renderNominations();}
+}
+
+function submitNomination(){
+  var title=document.getElementById('policy-title-input').value.trim();
+  var desc=document.getElementById('policy-desc-input').value.trim();
+  var cat=document.getElementById('policy-cat-input').value;
+  if(!title||!desc||!cat){alert('Please fill in all fields to submit your proposal.');return;}
+  nominations.push({id:Date.now(),title:title,desc:desc,category:cat,likes:1,liked:true});
+  document.getElementById('policy-title-input').value='';
+  document.getElementById('policy-desc-input').value='';
+  document.getElementById('policy-cat-input').value='';
+  renderNominations();
+  alert('Your policy proposal has been submitted! Get others to like it to push it to the top 10.');
+}
+
+function renderBallot(){
+  var list=document.getElementById('ballot-list');
+  list.innerHTML=ballotPolicies.map(function(p){
+    var total=p.yes+p.no+p.abstain;
+    var yesPct=((p.yes/total)*100).toFixed(1);
+    var noPct=((p.no/total)*100).toFixed(1);
+    var absPct=((p.abstain/total)*100).toFixed(1);
+    return '<div class="ballot-card" id="ballot-'+p.id+'">'+
+      '<div class="ballot-card-header"><h3>'+p.title+'</h3><span class="policy-num">#'+p.num+' \u00B7 '+p.category+'</span></div>'+
+      '<p>'+p.desc+'</p>'+
+      '<div class="vote-buttons">'+
+        '<button class="vote-btn yes '+(p.voted==="yes"?"selected":"")+'" onclick="castVote('+p.id+',\'yes\')">\u2705 Yes</button>'+
+        '<button class="vote-btn no '+(p.voted==="no"?"selected":"")+'" onclick="castVote('+p.id+',\'no\')">\u274C No</button>'+
+        '<button class="vote-btn abstain '+(p.voted==="abstain"?"selected":"")+'" onclick="castVote('+p.id+',\'abstain\')">\u23ED\uFE0F Abstain</button>'+
+      '</div>'+
+      '<div class="vote-result '+(p.voted?'show':'')+'" id="result-'+p.id+'">'+
+        '<div class="result-bar-container"><div class="result-bar-label"><span style="color:#4ade80">Yes</span><span style="color:#4ade80">'+yesPct+'%</span></div><div class="result-bar"><div class="result-bar-fill yes-bar" style="width:'+(p.voted?yesPct:0)+'%"></div></div></div>'+
+        '<div class="result-bar-container"><div class="result-bar-label"><span style="color:#f87171">No</span><span style="color:#f87171">'+noPct+'%</span></div><div class="result-bar"><div class="result-bar-fill no-bar" style="width:'+(p.voted?noPct:0)+'%"></div></div></div>'+
+        '<div class="result-bar-container"><div class="result-bar-label"><span style="color:#94a3b8">Abstain</span><span style="color:#94a3b8">'+absPct+'%</span></div><div class="result-bar"><div class="result-bar-fill abstain-bar" style="width:'+(p.voted?absPct:0)+'%"></div></div></div>'+
+        '<div class="result-total">'+fmt(total)+' total votes cast (General Votes)</div>'+
+        '<div class="vote-type-labels"><span class="vote-type-label general">General Votes \u2713</span><span class="vote-type-label verified">\uD83D\uDD12 Verified Votes \u2014 Coming Soon</span></div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function castVote(id,choice){
+  var p=ballotPolicies.find(function(b){return b.id===id;});
+  if(p.voted){alert('You already voted on this policy!');return;}
+  p.voted=choice;
+  if(choice==='yes')p.yes++;else if(choice==='no')p.no++;else p.abstain++;
+  renderBallot();
+  setTimeout(function(){
+    var total=p.yes+p.no+p.abstain;
+    var r=document.getElementById('result-'+id);
+    if(r){var bars=r.querySelectorAll('.result-bar-fill');
+      bars[0].style.width=((p.yes/total)*100).toFixed(1)+'%';
+      bars[1].style.width=((p.no/total)*100).toFixed(1)+'%';
+      bars[2].style.width=((p.abstain/total)*100).toFixed(1)+'%';}
+  },50);
+}
+
+function renderWinners(){
+  var list=document.getElementById('winners-list');
+  list.innerHTML=winners.map(function(w){
+    return '<div class="winner-card"><div class="trophy">\uD83C\uDFC6</div><h3>'+w.title+'</h3>'+
+      '<span class="cycle-label">'+w.cycle+'</span>'+
+      '<div class="win-stats">'+
+        '<div class="win-stat"><div class="num">'+w.pct+'%</div><div class="label">Yes Votes</div></div>'+
+        '<div class="win-stat"><div class="num">'+fmt(w.yes)+'</div><div class="label">Voted Yes</div></div>'+
+        '<div class="win-stat"><div class="num">'+fmt(w.no)+'</div><div class="label">Voted No</div></div>'+
+        '<div class="win-stat"><div class="num">'+fmt(w.total)+'</div><div class="label">Total Votes</div></div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function renderHistory(view){
+  var list=document.getElementById('history-list');
+  var data;
+  if(view==='ranked'){data=historyAll.slice().sort(function(a,b){return b.total-a.total;});}
+  else{data=historyAll.slice().sort(function(a,b){var ca=parseInt(a.cycle.replace('Cycle ',''));var cb=parseInt(b.cycle.replace('Cycle ',''));return ca-cb||b.total-a.total;});}
+  var currentCycle='';
+  list.innerHTML=data.map(function(h,i){
+    var rank=i+1;
+    var rc=rank===1?'gold':rank===2?'silver':rank===3?'bronze':'normal';
+    var ch='';
+    if(view==='cycle'&&h.cycle!==currentCycle){currentCycle=h.cycle;ch='<h3 style="color:#fff;margin:24px 0 12px;font-size:20px;padding-left:8px;">\uD83D\uDCC5 '+h.cycle+'</h3>';}
+    return ch+'<div class="history-card">'+
+      (view==='ranked'?'<div class="history-rank '+rc+'">#'+rank+'</div>':'')+
+      '<div class="history-info"><h4>'+h.title+'</h4><p>'+h.cycle+' \u00B7 '+fmt(h.total)+' total votes</p></div>'+
+      '<div class="history-votes"><div class="total">'+fmt(h.total)+'</div><div class="breakdown">'+fmt(h.yes)+' Yes / '+fmt(h.no)+' No</div>'+
+      '<div class="'+(h.passed?'passed':'failed')+'">'+(h.passed?'\u2705 PASSED':'\u274C DID NOT PASS')+'</div></div></div>';
+  }).join('');
+}
+
+function showHistoryView(view,btn){
+  document.querySelectorAll('.history-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  renderHistory(view);
+}
+
+function renderDiscussions(){
+  var topics=ballotPolicies.map(function(p){return{id:p.id,title:p.title,comments:Math.floor(Math.random()*200)+20,category:p.category};});
+  var list=document.getElementById('discussion-list');
+  list.innerHTML=topics.map(function(t){
+    return '<div class="discussion-topic" onclick="toggleThread('+t.id+')"><h4>\uD83D\uDCAC '+t.title+'</h4><div class="meta">'+t.category+' \u00B7 '+t.comments+' comments \u00B7 Tap to open discussion</div></div>'+
+    '<div class="discussion-thread" id="thread-'+t.id+'">'+
+      '<div class="comment"><div class="author">FreedomEagle1776</div><div class="text">I think this is a great idea. We need real change on this issue and the current system is not working for everyday Americans.</div><div class="time">2 hours ago \u00B7 \uD83D\uDC4D 42</div></div>'+
+      '<div class="comment"><div class="author">PolicyWonk2024</div><div class="text">I can see both sides of this. There are some practical implementation challenges we should consider before going all-in.</div><div class="time">1 hour ago \u00B7 \uD83D\uDC4D 28</div></div>'+
+      '<div class="comment"><div class="author">CivicDutyMatters</div><div class="text">What I love about OneVote is we can actually discuss this without the toxicity of social media. Let us keep it that way, folks.</div><div class="time">45 minutes ago \u00B7 \uD83D\uDC4D 67</div></div>'+
+      '<div class="comment-input-area"><input type="text" placeholder="Add to the discussion..." style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 14px;color:#e0e0e0;font-size:14px;font-family:Inter,sans-serif;"><button class="btn-primary" style="padding:10px 20px;">Post</button></div>'+
+    '</div>';
+  }).join('');
+}
+
+function toggleThread(id){document.getElementById('thread-'+id).classList.toggle('open');}
+
+// Initialize
+renderNominations();
+renderBallot();
+renderWinners();
+renderHistory('ranked');
+renderDiscussions();
+</script>
+</body>
+</html>
